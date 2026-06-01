@@ -70,6 +70,14 @@ impl Device {
         Ok(self.configs_for(default).into_iter())
     }
 
+    /// True if this device can run a synchronized duplex stream.
+    ///
+    /// ASIO drives input and output from a single `bufferSwitch` on one hardware clock, so any
+    /// device that exposes both directions satisfies the duplex contract.
+    pub fn supports_duplex(&self) -> bool {
+        self.channels_in > 0 && self.channels_out > 0
+    }
+
     /// Returns the default input config
     pub fn default_input_config(&self) -> Result<SupportedStreamConfig, Error> {
         self.default_config(self.channels_in, self.input_sample_format)

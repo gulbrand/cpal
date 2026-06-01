@@ -13,6 +13,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `CallbackInfo::xrun()` reports buffer over/underruns via the data callback.
 - `DeviceTrait::build_duplex_stream()`, `build_duplex_stream_raw()`, `default_duplex_config()`, and `supports_duplex()` for capture and playback from one device-level callback.
 - **ALSA**: Duplex streams are now supported.
+- **ASIO**: Support for synchronized duplex streams (`build_duplex_stream`), driving input and
+  output from a single `bufferSwitch` on one hardware clock. `asio-sys` gains
+  `Driver::prepare_duplex_stream` to allocate both directions in one `ASIOCreateBuffers` call.
 - **AudioWorklet**: Input and duplex streams are now supported.
 - **CoreAudio**: Duplex streams are now supported.
 - **JACK**: Duplex streams are now supported.

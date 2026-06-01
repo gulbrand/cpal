@@ -15,8 +15,8 @@ pub use self::{
     stream::Stream,
 };
 use crate::{
-    CallbackInfo, Data, DeviceDescription, DeviceId, Error, FrameCount, SampleFormat, StreamConfig,
-    StreamInstant, SupportedStreamConfig,
+    CallbackInfo, Data, DeviceDescription, DeviceId, DuplexCallbackInfo, DuplexStreamConfig, Error,
+    FrameCount, SampleFormat, StreamConfig, StreamInstant, SupportedStreamConfig,
     host::com,
     traits::{DeviceTrait, HostTrait, StreamTrait},
 };
@@ -138,6 +138,34 @@ impl DeviceTrait for Device {
             self,
             config,
             sample_format,
+            data_callback,
+            error_callback,
+            timeout,
+        )
+    }
+
+    fn supports_duplex(&self) -> bool {
+        Device::supports_duplex(self)
+    }
+
+    fn build_duplex_stream_raw<D, E>(
+        &self,
+        config: DuplexStreamConfig,
+        input_sample_format: SampleFormat,
+        output_sample_format: SampleFormat,
+        data_callback: D,
+        error_callback: E,
+        timeout: Option<Duration>,
+    ) -> Result<Self::Stream, Error>
+    where
+        D: FnMut(&Data, &mut Data, &DuplexCallbackInfo) + Send + 'static,
+        E: FnMut(Error) + Send + 'static,
+    {
+        Device::build_duplex_stream_raw(
+            self,
+            config,
+            input_sample_format,
+            output_sample_format,
             data_callback,
             error_callback,
             timeout,
