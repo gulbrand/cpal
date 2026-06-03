@@ -107,6 +107,7 @@ dasp_sample = "0.11"
 
 [dev-dependencies]
 anyhow = "1.0"
+ctrlc = "3.4"
 hound = "3.5"
 ringbuf = "0.4"
 clap = { version = "4.6", features = ["derive"] }
@@ -254,6 +255,10 @@ name = "synth_tones"
 [[example]]
 name = "custom"
 required-features = ["custom"]
+
+[[example]]
+name = "duplex_asio"
+required-features = ["asio"]
 
 [package.metadata.docs.rs]
 # The docs.rs build environment does not have all the dependencies for all features
